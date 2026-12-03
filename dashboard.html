@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Healthcare Analytics – Executive Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#12303a;--mute:#5d7882;--line:#dde8eb;--p:#0e7c86;--p2:#2bb3a3;--a:#e8a33d;--r:#d6584f;--b:#3b6fb6;--sh:0 1px 3px rgba(18,48,58,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b20;--card:#14282f;--ink:#e6f2f4;--mute:#8fa9b1;--line:#23404a;--p:#3fb7c2;--p2:#4cc9b8;--a:#f0b455;--r:#ec7b72;--b:#6a9be0;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d1b20;--card:#14282f;--ink:#e6f2f4;--mute:#8fa9b1;--line:#23404a;--p:#3fb7c2;--p2:#4cc9b8;--a:#f0b455;--r:#ec7b72;--b:#6a9be0;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 48px}
+header{background:linear-gradient(120deg,#0b5d66,#0e7c86 60%,#2bb3a3);color:#fff;border-radius:16px;padding:28px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+header h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}
+header p{margin:0;opacity:.9;max-width:620px;font-size:14.5px}
+.period{background:rgba(255,255,255,.16);border-radius:10px;padding:10px 16px;font-size:13px}
+.period b{display:block;font-size:15px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute);margin:34px 0 14px;font-weight:700}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
+.kpi .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
+.kpi .v{font-size:28px;font-weight:700;margin:6px 0 2px;letter-spacing:-.5px}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.kpi{border-top:3px solid var(--p)}
+.kpi.a{border-top-color:var(--a)}.kpi.r{border-top-color:var(--r)}.kpi.b{border-top-color:var(--b)}
+.sum{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.sum .card{display:flex;gap:14px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.sum p{margin:0;font-size:14.5px}.sum b{display:block;margin-bottom:2px}
+.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.ins h3{margin:0 0 4px;font-size:16px}
+.find{font-size:14px;margin:0 0 4px}
+.impl{font-size:13px;color:var(--mute);margin:0 0 12px}
+.impl b{color:var(--p)}
+.ch{position:relative;height:260px}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;float:right}
+.tog button{border:0;background:transparent;color:var(--mute);padding:5px 11px;font-size:12px;cursor:pointer}
+.tog button.on{background:var(--p);color:#fff}
+.tk{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tk .card{border-left:4px solid var(--p)}
+.tk h3{margin:0 0 8px;font-size:15px}
+.tk p{margin:4px 0;font-size:13.5px}.tk p span{font-weight:700;color:var(--p)}
+footer{margin-top:28px;font-size:12px;color:var(--mute)}
+@media(max-width:480px){.two{grid-template-columns:1fr}.wrap{padding:16px 14px 36px}.kpi .v{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Healthcare Analytics – Executive Dashboard</h1>
+ <p>Patient volume, billing and priority-case overview across the network, drawn from 54,966 admissions.</p></div>
+ <div class="period">Admissions period<b>May 2019 – May 2024</b></div>
+</header>
+
+<h2>Key metrics</h2>
+<div class="grid kpis">
+ <div class="card kpi"><div class="l">Total admissions</div><div class="v">54,966</div><div class="s">Across the network</div></div>
+ <div class="card kpi"><div class="l">Total billing</div><div class="v">$1.41B</div><div class="s">54,966 × avg billing</div></div>
+ <div class="card kpi b"><div class="l">Average billing</div><div class="v">$25,595</div><div class="s">Per admission</div></div>
+ <div class="card kpi"><div class="l">Average patient age</div><div class="v">51.5</div><div class="s">Median 52 · range 13–89</div></div>
+ <div class="card kpi a"><div class="l">High-cost patients</div><div class="v">5,497</div><div class="s">Top 10% by billing</div></div>
+ <div class="card kpi r"><div class="l">Priority emergency cases</div><div class="v">6,038</div><div class="s">Emergency + abnormal results</div></div>
+</div>
+
+<h2>Executive summary</h2>
+<div class="grid sum">
+ <div class="card"><div class="num">1</div><p><b>Demand is evenly spread across conditions</b>Arthritis leads with 9,218 patients, but all six conditions sit within about 1.3% of each other.</p></div>
+ <div class="card"><div class="num">2</div><p><b>Insurance exposure is not concentrated</b>Five payers each cover 19.7–20.3% of patients; Cigna is largest at 11,139.</p></div>
+ <div class="card"><div class="num">3</div><p><b>Age is not driving cost</b>Patients aged 60+ average $25,564 per admission, essentially equal to the $25,595 overall average.</p></div>
+ <div class="card"><div class="num">4</div><p><b>Billing per admission is steady</b>Monthly averages in the periods shown stay between roughly $24.9K and $26.3K.</p></div>
+ <div class="card"><div class="num">5</div><p><b>Emergency load is constant year-round</b>1,452–1,573 emergency admissions per calendar month, peaking in July.</p></div>
+ <div class="card"><div class="num">6</div><p><b>6,038 emergency cases need review</b>These patients arrived as emergencies with abnormal results, about 11% of all admissions.</p></div>
+</div>
+
+<h2>Key business insights</h2>
+<div class="grid two">
+ <div class="card ins"><div class="tog" id="tc"><button class="on" data-m="vol">By volume</button><button data-m="az">A–Z</button></div>
+  <h3>Patients by medical condition</h3>
+  <p class="find">Arthritis affects the most patients (9,218), just ahead of Diabetes (9,216).</p>
+  <p class="impl"><b>Implication:</b> no single condition dominates, so capacity should be planned across all six.</p>
+  <div class="ch"><canvas id="c1"></canvas></div></div>
+
+ <div class="card ins"><h3>Patient age profile</h3>
+  <p class="find">The average patient is 51.5 years old; half of patients are aged 35 to 68.</p>
+  <p class="impl"><b>Implication:</b> the network serves a broad adult and older-adult population.</p>
+  <div class="ch"><canvas id="c2"></canvas></div></div>
+
+ <div class="card ins"><h3>Average billing over time</h3>
+  <p class="find">Average billing is stable at about $25.6K, with no visible climb between 2019 and 2024.</p>
+  <p class="impl"><b>Implication:</b> cost per admission is predictable for budgeting.</p>
+  <div class="ch"><canvas id="c3"></canvas></div></div>
+
+ <div class="card ins"><h3>Age and treatment cost</h3>
+  <p class="find">Patients 60+ cost $25,564 on average, $31 below the overall average.</p>
+  <p class="impl"><b>Implication:</b> age alone does not explain high billing; look at other drivers.</p>
+  <div class="ch"><canvas id="c4"></canvas></div></div>
+
+ <div class="card ins" style="grid-column:1/-1"><div class="tog" id="ti"><button class="on" data-m="doughnut">Share</button><button data-m="bar">Patients</button></div>
+  <h3>Patients by insurance provider</h3>
+  <p class="find">Cigna covers the most patients (11,139, 20.3%); the gap to Aetna, the smallest, is under 600 patients.</p>
+  <p class="impl"><b>Implication:</b> payer risk is balanced, with no single dependency.</p>
+  <div class="ch" style="height:300px"><canvas id="c5"></canvas></div></div>
+</div>
+
+<h2>Additional insights</h2>
+<div class="grid two">
+ <div class="card ins" style="grid-column:1/-1"><h3>Emergency admissions by calendar month</h3>
+  <p class="find">About 1,509 emergency admissions a month; July is the busiest (1,573) and February the quietest (1,452).</p>
+  <p class="impl"><b>Implication:</b> staff emergency departments for a flat baseline, with a small summer uplift.</p>
+  <div class="ch" style="height:280px"><canvas id="c6"></canvas></div></div>
+ <div class="card ins"><h3>High-cost patient group</h3>
+  <p class="find">5,497 patients sit in the top 10% of billing and are flagged for finance review.</p>
+  <p class="impl"><b>Implication:</b> a focused review of this tenth targets the largest cost exposure.</p>
+  <div class="ch"><canvas id="c7"></canvas></div></div>
+ <div class="card ins"><h3>Emergency cases with abnormal results</h3>
+  <p class="find">6,038 emergency patients have abnormal results, one in three emergency admissions (18,102).</p>
+  <p class="impl"><b>Implication:</b> this group should be prioritised for clinical review.</p>
+  <div class="ch"><canvas id="c8"></canvas></div></div>
+</div>
+
+<h2>Management takeaways</h2>
+<div class="grid tk">
+ <div class="card"><h3>Prioritise abnormal emergency cases</h3>
+  <p><span>What:</span> 6,038 cases, a third of emergency admissions.</p>
+  <p><span>Why:</span> abnormal results in emergencies carry the highest clinical urgency.</p>
+  <p><span>Watch:</span> review turnaround for this group.</p></div>
+ <div class="card"><h3>Target high-cost accounts</h3>
+  <p><span>What:</span> 5,497 patients form the top 10% of billing.</p>
+  <p><span>Why:</span> cost review is most efficient where bills are largest.</p>
+  <p><span>Watch:</span> what these cases share beyond age.</p></div>
+ <div class="card"><h3>Plan for steady demand</h3>
+  <p><span>What:</span> conditions, payers and emergency volumes are all evenly distributed.</p>
+  <p><span>Why:</span> there is no single hotspot to resource against.</p>
+  <p><span>Watch:</span> the July emergency peak.</p></div>
+ <div class="card"><h3>Look beyond age for cost drivers</h3>
+  <p><span>What:</span> 60+ patients cost about the same as everyone else.</p>
+  <p><span>Why:</span> age-based cost assumptions would be misleading.</p>
+  <p><span>Watch:</span> condition, admission type and stay length.</p></div>
+</div>
+<footer>Source: hospital admissions dataset, 54,966 records after quality checks. Total billing derived from average billing × admissions.</footer>
+</div>
+
+<script>
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt=n=>n.toLocaleString('en-US'), usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const C={},P=()=>[css('--p'),css('--b'),css('--a'),css('--p2'),css('--r'),'#8a7fd0'];
+Chart.defaults.font.family='Inter,"Segoe UI",system-ui,sans-serif';
+function mk(id,cfg){if(C[id])C[id].destroy();Chart.defaults.color=css('--mute');
+ cfg.options=Object.assign({responsive:true,maintainAspectRatio:false},cfg.options);C[id]=new Chart(document.getElementById(id),cfg)}
+const grid={grid:{color:css('--line')},border:{display:false}};
+const cond={Arthritis:9218,Diabetes:9216,Hypertension:9151,Obesity:9146,Cancer:9140,Asthma:9095};
+const ins={Cigna:11139,Medicare:11039,UnitedHealthcare:11014,'Blue Cross':10952,Aetna:10822};
+const emer=[1547,1452,1528,1473,1533,1483,1573,1533,1500,1490,1462,1528];
+const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let cm='vol',im='doughnut';
+function draw(){
+ const k=Object.keys(cond);if(cm==='az')k.sort();
+ mk('c1',{type:'bar',data:{labels:k,datasets:[{data:k.map(x=>cond[x]),backgroundColor:k.map(x=>x==='Arthritis'?css('--p'):css('--p2')+'99'),borderRadius:6}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' patients ('+(c.raw/54966*100).toFixed(1)+'%)'}}},scales:{y:{...grid,min:8800,ticks:{callback:fmt}},x:{grid:{display:false}}}}});
+ // age five-number summary
+ mk('c2',{type:'bar',data:{labels:['Youngest','25th pct','Median','75th pct','Oldest'],datasets:[{data:[13,35,52,68,89],backgroundColor:[css('--p2'),css('--p'),css('--a'),css('--p'),css('--p2')],borderRadius:6}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Age '+c.raw}}},scales:{y:{...grid,max:100,title:{display:true,text:'Age (years)'}},x:{grid:{display:false}}}}});
+ const L1=['May 19','Jun 19','Jul 19','Aug 19','Sep 19'],V1=[25897,26324,25929,25457,24916],L2=['Jan 24','Feb 24','Mar 24','Apr 24','May 24'],V2=[25837,25704,25311,24930,25465];
+ mk('c3',{type:'line',data:{labels:[...L1,'…',...L2],datasets:[{data:[...V1,null,...V2],borderColor:css('--p'),backgroundColor:css('--p')+'22',fill:true,tension:.3,pointRadius:4,spanGaps:false},{data:Array(11).fill(25595),borderColor:css('--a'),borderDash:[6,5],pointRadius:0,borderWidth:1.5}]},
+  options:{plugins:{legend:{display:false},tooltip:{filter:c=>c.raw!==null,callbacks:{label:c=>c.datasetIndex?'Overall avg '+usd(c.raw):usd(c.raw)}}},scales:{y:{...grid,min:24000,max:27000,ticks:{callback:usd}},x:{grid:{display:false}}}}});
+ mk('c4',{type:'bar',data:{labels:['All patients','Patients 60+'],datasets:[{data:[25594.54,25563.59],backgroundColor:[css('--p'),css('--a')],borderRadius:6,barThickness:70}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.raw.toLocaleString('en-US',{minimumFractionDigits:2})}}},scales:{y:{...grid,min:0,ticks:{callback:usd}},x:{grid:{display:false}}}}});
+ const ik=Object.keys(ins);
+ mk('c5',im==='doughnut'?{type:'doughnut',data:{labels:ik,datasets:[{data:ik.map(x=>ins[x]),backgroundColor:P(),borderColor:css('--card'),borderWidth:3}]},
+  options:{cutout:'62%',plugins:{legend:{position:'right'},tooltip:{callbacks:{label:c=>c.label+': '+fmt(c.raw)+' ('+(c.raw/54966*100).toFixed(1)+'%)'}}}}}
+  :{type:'bar',data:{labels:ik,datasets:[{data:ik.map(x=>ins[x]),backgroundColor:P(),borderRadius:6}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' patients'}}},scales:{x:{...grid,min:10000,ticks:{callback:fmt}},y:{grid:{display:false}}}}});
+ mk('c6',{type:'bar',data:{labels:mon,datasets:[{data:emer,backgroundColor:emer.map(v=>v===1573?css('--r'):v===1452?css('--b'):css('--p')),borderRadius:5}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' emergency admissions'}}},scales:{y:{...grid,min:1300,ticks:{callback:fmt}},x:{grid:{display:false}}}}});
+ const dn=(id,a,b,la,lb,col)=>mk(id,{type:'doughnut',data:{labels:[la,lb],datasets:[{data:[a,b],backgroundColor:[col,css('--line')],borderColor:css('--card'),borderWidth:3}]},
+  options:{cutout:'68%',plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.label+': '+fmt(c.raw)}}}}});
+ dn('c7',5497,54966-5497,'Top 10% billing','All other patients',css('--a'));
+ dn('c8',6038,18102-6038,'Abnormal results','Other emergency admissions',css('--r'));
+}
+function tog(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.m);draw()})}
+tog('tc',m=>cm=m);tog('ti',m=>im=m);
+draw();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+</script>
+</body>
+</html>
